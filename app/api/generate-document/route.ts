@@ -70,9 +70,11 @@ export async function POST(request: NextRequest) {
 
     // Generate document buffer
     const buffer = await Packer.toBuffer(doc)
+    // Convert to Uint8Array for Web Response compatibility
+    const uint8 = new Uint8Array(buffer)
 
     // Return as blob
-    return new NextResponse(buffer, {
+    return new NextResponse(uint8, {
       headers: {
         'Content-Type':
           'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
